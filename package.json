@@ -1,0 +1,12 @@
+{
+    "name": "salesforce-ai-agent-mcp",
+    "version": "1.0.0",
+    "description": "MCP dependencies for Salesforce AI Agent",
+    "private": true,
+    "dependencies": {
+        "@tsmztech/mcp-server-salesforce": "latest"
+    },
+    "scripts": {
+        "start-mcp": "npx @tsmztech/mcp-server-salesforce"
+    }
+}

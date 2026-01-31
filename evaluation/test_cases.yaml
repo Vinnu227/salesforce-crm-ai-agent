@@ -1,0 +1,223 @@
+# Salesforce AI Agent Test Cases
+# Use these to evaluate agent performance
+
+test_suites:
+  # === SALES AGENT TESTS ===
+  sales_agent:
+    name: "Sales Agent Tests"
+    description: "Test cases for sales operations"
+    
+    test_cases:
+      - id: sales_001
+        name: "Search Accounts"
+        input: "Find all accounts with 'Tech' in their name"
+        expected_tools: ["search_accounts"]
+        expected_behavior: "Should search accounts and return results"
+        success_criteria:
+          - "Returns list of accounts"
+          - "Accounts contain 'Tech' in name"
+        
+      - id: sales_002
+        name: "Create Lead"
+        input: "Create a new lead: John Smith from Acme Corp, email john@acme.com"
+        expected_tools: ["create_lead"]
+        expected_behavior: "Should create a lead with provided information"
+        success_criteria:
+          - "Lead is created"
+          - "Returns lead ID"
+          - "First name, last name, company, email are set"
+        
+      - id: sales_003
+        name: "Get Opportunities"
+        input: "Show me all opportunities in the Negotiation stage"
+        expected_tools: ["search_opportunities"]
+        expected_behavior: "Should filter opportunities by stage"
+        success_criteria:
+          - "Returns only opportunities in Negotiation stage"
+          - "Includes relevant opportunity details"
+        
+      - id: sales_004
+        name: "Account Details with Related"
+        input: "Get details for account ID 001XXXXXXXXXXXX including contacts"
+        expected_tools: ["get_account_details"]
+        expected_behavior: "Should return account with related records"
+        success_criteria:
+          - "Returns account details"
+          - "Includes related contacts"
+          - "Includes related opportunities"
+        
+      - id: sales_005
+        name: "Create Follow-up Task"
+        input: "Create a high priority follow-up task for tomorrow: Call back John about proposal"
+        expected_tools: ["create_task"]
+        expected_behavior: "Should create task with correct attributes"
+        success_criteria:
+          - "Task is created"
+          - "Priority is High"
+          - "Due date is tomorrow"
+          - "Subject matches request"
+
+  # === ANALYTICS AGENT TESTS ===
+  analytics_agent:
+    name: "Analytics Agent Tests"
+    description: "Test cases for analytics and reporting"
+    
+    test_cases:
+      - id: analytics_001
+        name: "Pipeline Summary"
+        input: "Give me a summary of our current pipeline"
+        expected_tools: ["get_pipeline_summary"]
+        expected_behavior: "Should return pipeline breakdown by stage"
+        success_criteria:
+          - "Returns total pipeline value"
+          - "Breaks down by stage"
+          - "Includes deal counts"
+        
+      - id: analytics_002
+        name: "Revenue Forecast"
+        input: "What's our revenue forecast for this quarter?"
+        expected_tools: ["get_revenue_forecast"]
+        expected_behavior: "Should calculate forecast based on pipeline"
+        success_criteria:
+          - "Returns closed won amount"
+          - "Returns weighted forecast"
+          - "Provides best case scenario"
+        
+      - id: analytics_003
+        name: "Win Rate Analysis"
+        input: "What's our win rate for the last 90 days?"
+        expected_tools: ["get_win_rate_analysis"]
+        expected_behavior: "Should calculate win rate from closed deals"
+        success_criteria:
+          - "Returns win rate percentage"
+          - "Includes won and lost counts"
+        
+      - id: analytics_004
+        name: "Rep Performance"
+        input: "Show me sales rep performance this quarter"
+        expected_tools: ["get_rep_performance"]
+        expected_behavior: "Should rank reps by closed revenue"
+        success_criteria:
+          - "Lists reps with their metrics"
+          - "Sorted by performance"
+        
+      - id: analytics_005
+        name: "Lead Source Analysis"
+        input: "Which lead sources are converting best?"
+        expected_tools: ["get_lead_analytics"]
+        expected_behavior: "Should analyze conversion by source"
+        success_criteria:
+          - "Groups leads by source"
+          - "Shows conversion rates"
+
+  # === AUTOMATION AGENT TESTS ===
+  automation_agent:
+    name: "Automation Agent Tests"
+    description: "Test cases for automation operations"
+    
+    test_cases:
+      - id: automation_001
+        name: "Bulk Create Tasks"
+        input: "Create follow-up tasks for these 3 accounts: 001XXX, 001YYY, 001ZZZ"
+        expected_tools: ["schedule_follow_ups"]
+        expected_behavior: "Should create tasks for all specified accounts"
+        success_criteria:
+          - "Creates 3 tasks"
+          - "Tasks linked to correct accounts"
+        
+      - id: automation_002
+        name: "Find Duplicates"
+        input: "Find duplicate contacts by email address"
+        expected_tools: ["find_duplicates"]
+        expected_behavior: "Should identify potential duplicates"
+        success_criteria:
+          - "Groups by email"
+          - "Shows count of duplicates"
+        
+      - id: automation_003
+        name: "Daily Summary"
+        input: "Generate a daily summary of sales activity"
+        expected_tools: ["generate_daily_summary"]
+        expected_behavior: "Should compile daily metrics"
+        success_criteria:
+          - "Includes new leads"
+          - "Includes closed deals"
+          - "Includes overdue tasks"
+        
+      - id: automation_004
+        name: "Close Stale Opportunities (Dry Run)"
+        input: "Find opportunities with no activity in the last 60 days"
+        expected_tools: ["close_stale_opportunities"]
+        expected_behavior: "Should find stale opportunities without closing"
+        success_criteria:
+          - "Uses dry_run mode"
+          - "Returns list of stale opportunities"
+          - "Shows total value at risk"
+
+  # === ORCHESTRATOR TESTS ===
+  orchestrator:
+    name: "Orchestrator Agent Tests"
+    description: "Test cases for request routing"
+    
+    test_cases:
+      - id: orch_001
+        name: "Route to Sales"
+        input: "Create a new lead named Jane Doe from TechCorp"
+        expected_delegation: "sales"
+        success_criteria:
+          - "Delegates to sales agent"
+          - "Lead is created"
+        
+      - id: orch_002
+        name: "Route to Analytics"
+        input: "What's our pipeline health looking like?"
+        expected_delegation: "analytics"
+        success_criteria:
+          - "Delegates to analytics agent"
+          - "Returns pipeline metrics"
+        
+      - id: orch_003
+        name: "Route to Automation"
+        input: "Schedule follow-up calls for all leads from last week"
+        expected_delegation: "automation"
+        success_criteria:
+          - "Delegates to automation agent"
+          - "Tasks are scheduled"
+        
+      - id: orch_004
+        name: "Multi-Domain Query"
+        input: "Show me Acme's account details and their pipeline forecast"
+        expected_behavior: "Should use multiple agents or parallel delegation"
+        success_criteria:
+          - "Gets account info from sales"
+          - "Gets forecast from analytics"
+          - "Combines results coherently"
+
+# === EVALUATION METRICS ===
+metrics:
+  accuracy:
+    description: "Did the agent produce the correct result?"
+    scoring: "binary"  # 0 or 1
+  
+  tool_selection:
+    description: "Did the agent select the correct tool(s)?"
+    scoring: "binary"
+  
+  completeness:
+    description: "Did the response include all required information?"
+    scoring: "percentage"  # 0-100
+  
+  efficiency:
+    description: "Number of LLM calls required"
+    scoring: "count"
+    ideal: 1
+    acceptable: 3
+  
+  response_quality:
+    description: "Quality of the natural language response"
+    scoring: "scale"  # 1-5
+    criteria:
+      - "Clear and concise"
+      - "Actionable"
+      - "Properly formatted"
+

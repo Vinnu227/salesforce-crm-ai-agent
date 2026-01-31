@@ -1,0 +1,36 @@
+# Core AI Agent Framework
+anthropic>=0.18.0
+langchain>=0.1.0
+langchain-anthropic>=0.1.0
+
+# Salesforce Integration
+# MCP server is used via subprocess (npm package @tsmztech/mcp-server-salesforce)
+# simple-salesforce used as fallback when MCP returns empty
+simple-salesforce>=1.12.0
+
+# Web Framework & API
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.5.0
+websockets>=12.0
+
+# Observability & Logging
+loguru>=0.7.0
+prometheus-client>=0.19.0
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Database (for agent state/memory)
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# Testing & Evaluation
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Utilities
+requests>=2.31.0
+httpx>=0.26.0
+tenacity>=8.2.0
